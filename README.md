@@ -143,6 +143,17 @@ In Feb 2023 a visibility parameter has been added,'&visibility=NON_HIDDEN' which
 **Example API call**
 <br>[https://public.tableau.com/public/apis/workbooks?profileName=wjsutton&start=0&count=50&visibility=NON_HIDDEN](https://public.tableau.com/public/apis/workbooks?profileName=wjsutton&start=0&count=50&visibility=NON_HIDDEN)
 
+### :books: Author Workbook Cards
+
+**API call output**
+<br>Returns a summary of each visible workbook on a user's profile: title, description, default view, view count, favourites and reactions. `next` is -1 on the last page. Returned as a JSON.
+
+**API call format**
+<br>https://public.tableau.com/public/apis/bff/v1/authors/ + **Tableau Public Username** + /visible-workbooks?start= + **Start at Viz Number** + &count= + **Number of Results**
+
+**Example API call**
+<br>[https://public.tableau.com/public/apis/bff/v1/authors/wjsutton/visible-workbooks?start=0&count=12](https://public.tableau.com/public/apis/bff/v1/authors/wjsutton/visible-workbooks?start=0&count=12)
+
 ### :busts_in_silhouette: Followers
 
 **API call output**
@@ -169,6 +180,19 @@ In Feb 2023 a visibility parameter has been added,'&visibility=NON_HIDDEN' which
 <br>[https://public.tableau.com/profile/api/following/wjsutton?count=24&index=0](https://public.tableau.com/profile/api/following/wjsutton?count=24&index=0)
 
 
+### :busts_in_silhouette: Follower and Following Cards
+
+**API call output**
+<br>Returns profile cards for a user's followers, or the accounts they follow: name, title, location, avatar, follower and workbook counts, and achievements. Includes the `total` number of accounts, and `next` is -1 on the last page. Returned as a JSON.
+
+**API call format**
+<br>Followers: https://public.tableau.com/public/apis/bff/authors/ + **Tableau Public Username** + /follower-preview-cards + ?startIndex= + **Start Index** + &limit= + **Number of Results**
+<br>Following: https://public.tableau.com/public/apis/bff/authors/ + **Tableau Public Username** + /followee-preview-cards + ?startIndex= + **Start Index** + &limit= + **Number of Results**
+
+**Example API call**
+<br>Followers: [https://public.tableau.com/public/apis/bff/authors/wjsutton/follower-preview-cards?startIndex=0&limit=12](https://public.tableau.com/public/apis/bff/authors/wjsutton/follower-preview-cards?startIndex=0&limit=12)
+<br>Following: [https://public.tableau.com/public/apis/bff/authors/wjsutton/followee-preview-cards?startIndex=0&limit=12](https://public.tableau.com/public/apis/bff/authors/wjsutton/followee-preview-cards?startIndex=0&limit=12)
+
 ### :star: Favourites
 
 **API call output**
@@ -180,6 +204,17 @@ In Feb 2023 a visibility parameter has been added,'&visibility=NON_HIDDEN' which
 **Example API call**
 <br>[https://public.tableau.com/profile/api/favorite/wjsutton/workbook?](https://public.tableau.com/profile/api/favorite/wjsutton/workbook?)
 
+
+### :star: Favourite Workbook Cards
+
+**API call output**
+<br>Returns details of the workbooks a user has favourited (titles, authors, view counts, favourites and reactions), without needing a [Workbook Details](#books-workbook-details) call for each of their [Favourites](#star-favourites). Returned as a JSON.
+
+**API call format**
+<br>https://public.tableau.com/public/apis/bff/authors/ + **Tableau Public Username** + /favorited-workbooks + ?startIndex= + **Start Index** + &limit= + **Number of Results**
+
+**Example API call**
+<br>[https://public.tableau.com/public/apis/bff/authors/wjsutton/favorited-workbooks?startIndex=0&limit=12](https://public.tableau.com/public/apis/bff/authors/wjsutton/favorited-workbooks?startIndex=0&limit=12)
 
 ### :books: Workbook Image
 
@@ -237,6 +272,17 @@ In Feb 2023 a visibility parameter has been added,'&visibility=NON_HIDDEN' which
 **Example API call**
 <br>[https://public.tableau.com/profile/api/workbook/VizConnect-SmallDesignChoicesThatMakeaBigDifference?](https://public.tableau.com/profile/api/workbook/VizConnect-SmallDesignChoicesThatMakeaBigDifference?)
 
+### :books: Workbook Card
+
+**API call output**
+<br>Returns a short summary of a single workbook: title, author, default view, view count, favourites and reactions. Returned as a JSON.
+
+**API call format**
+<br>https://public.tableau.com/public/apis/v1/vizcards/ + **Workbook Repo Url**
+
+**Example API call**
+<br>[https://public.tableau.com/public/apis/v1/vizcards/RunningforOlympicGold](https://public.tableau.com/public/apis/v1/vizcards/RunningforOlympicGold)
+
 ### :books: Related Workbooks
 *Discovered by Chris Meardon*
 
@@ -259,6 +305,39 @@ In Feb 2023 a visibility parameter has been added,'&visibility=NON_HIDDEN' which
 
 **Example API call**
 <br>[https://public.tableau.com/public/apis/workbook/CurriculumVitae-Resume/lineage](https://public.tableau.com/public/apis/workbook/CurriculumVitae-Resume/lineage)
+
+### :floppy_disk: Author Data Sources
+
+**API call output**
+<br>Returns the data sources published on a user's profile, with description, tags and the number of workbooks using each one. Returned as a JSON.
+
+**API call format**
+<br>https://public.tableau.com/public/apis/bff/authors/ + **Tableau Public Username** + /datasources + ?startIndex= + **Start Index** + &limit= + **Number of Results**
+
+**Example API call**
+<br>[https://public.tableau.com/public/apis/bff/authors/tableau.for.marketing/datasources?startIndex=0&limit=12](https://public.tableau.com/public/apis/bff/authors/tableau.for.marketing/datasources?startIndex=0&limit=12)
+
+### :floppy_disk: Data Source Workbooks
+
+**API call output**
+<br>Returns the workbooks connected to a published data source. The data source `id` is returned by [Author Data Sources](#floppy_disk-author-data-sources) and [Search Data Sources](#mag-search-data-sources). `next` is -1 on the last page. Returned as a JSON.
+
+**API call format**
+<br>https://public.tableau.com/public/apis/bff/datasources/ + **Data Source Id** + /connected-workbooks + ?startIndex= + **Start Index** + &limit= + **Number of Results**
+
+**Example API call**
+<br>[https://public.tableau.com/public/apis/bff/datasources/13c7f8d3-9685-44e9-99dc-b39e9b7381d9/connected-workbooks?startIndex=0&limit=12](https://public.tableau.com/public/apis/bff/datasources/13c7f8d3-9685-44e9-99dc-b39e9b7381d9/connected-workbooks?startIndex=0&limit=12)
+
+### :floppy_disk: Sample Data Sources
+
+**API call output**
+<br>Returns the sample data sources offered by Tableau Public, such as Superstore, with descriptions and tags. Returned as a JSON.
+
+**API call format**
+<br>https://public.tableau.com/public/apis/bff/sample-datasources
+
+**Example API call**
+<br>[https://public.tableau.com/public/apis/bff/sample-datasources](https://public.tableau.com/public/apis/bff/sample-datasources)
 
 ### :notebook: Hall of Fame Visionaries
 
@@ -308,6 +387,28 @@ In Feb 2023 a visibility parameter has been added,'&visibility=NON_HIDDEN' which
 **Example API call**
 <br>Get last 12 VOTDs: [https://public.tableau.com/public/apis/bff/discover/v2/vizzes/viz-of-the-day?startIndex=0&limit=12](https://public.tableau.com/public/apis/bff/discover/v2/vizzes/viz-of-the-day?startIndex=0&limit=12)
 <br>Get next 12 VOTDs: [https://public.tableau.com/public/apis/bff/discover/v2/vizzes/viz-of-the-day?startIndex=12&limit=12](https://public.tableau.com/public/apis/bff/discover/v2/vizzes/viz-of-the-day?startIndex=12&limit=12)
+
+### :notebook: Featured Channels
+
+**API call output**
+<br>Returns the author and viz channels featured on the Discover page, each with a `channelId`, name and description. Returned as a JSON.
+
+**API call format**
+<br>https://public.tableau.com/public/apis/bff/discover/v2/featured_channels
+
+**Example API call**
+<br>[https://public.tableau.com/public/apis/bff/discover/v2/featured_channels](https://public.tableau.com/public/apis/bff/discover/v2/featured_channels)
+
+### :notebook: Channel Vizzes
+
+**API call output**
+<br>Returns the vizzes in a viz channel, in the same format as [VOTD Dashboards](#chart_with_upwards_trend-votd-dashboards). Get the **Channel Id** from the `vizChannels` list in [Featured Channels](#notebook-featured-channels). Returned as a JSON.
+
+**API call format**
+<br>https://public.tableau.com/public/apis/bff/discover/v2/vizzes/ + **Channel Id** + ?startIndex= + **Start Index** + &limit= + **Number of Results**
+
+**Example API call**
+<br>[https://public.tableau.com/public/apis/bff/discover/v2/vizzes/learning-tableau?startIndex=0&limit=12](https://public.tableau.com/public/apis/bff/discover/v2/vizzes/learning-tableau?startIndex=0&limit=12)
 
 ### :mag: Search Workbooks
 
@@ -367,13 +468,13 @@ In Feb 2023 a visibility parameter has been added,'&visibility=NON_HIDDEN' which
 ### :bust_in_silhouette: Author Profile Card
 
 **API call output**
-<br>Retrieve the details shown at the top of a user's profile: name, bio, avatar, banner, featured viz, and counts of workbooks, data sources and followers. Returned as a JSON.
+<br>A shorter version of [Author Profile](#bust_in_silhouette-author-profile), used for profile preview cards: name, title, location, avatar, banner, follower and workbook counts, and achievements. Returned as a JSON.
 
 **API call format**
-<br>https://public.tableau.com/public/apis/bff/v1/author-profile/ + **Tableau Public Username**
+<br>https://public.tableau.com/public/apis/bff/author/ + **Tableau Public Username** + /previewcard
 
 **Example API call**
-<br>[https://public.tableau.com/public/apis/bff/v1/author-profile/wjsutton](https://public.tableau.com/public/apis/bff/v1/author-profile/wjsutton)
+<br>[https://public.tableau.com/public/apis/bff/author/wjsutton/previewcard](https://public.tableau.com/public/apis/bff/author/wjsutton/previewcard)
 
 ### :arrow_down: Download Workbook
 

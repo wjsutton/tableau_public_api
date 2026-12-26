@@ -34,25 +34,34 @@ jobs:
             check_endpoint "Profile (Legacy)" "https://public.tableau.com/profile/api/wjsutton"
             check_endpoint "Profile Categories" "https://public.tableau.com/public/apis/bff/v2/author/wjsutton/categories?startIndex=0&pageSize=12"
             check_endpoint "Workbooks" "https://public.tableau.com/public/apis/workbooks?profileName=wjsutton&start=0&count=10&visibility=NON_HIDDEN"
+            check_endpoint "Author Workbook Cards" "https://public.tableau.com/public/apis/bff/v1/authors/wjsutton/visible-workbooks?start=0&count=12"
             check_endpoint "Followers" "https://public.tableau.com/profile/api/followers/wjsutton?count=10&index=0"
             check_endpoint "Following" "https://public.tableau.com/profile/api/following/wjsutton?count=10&index=0"
+            check_endpoint "Follower and Following Cards" "https://public.tableau.com/public/apis/bff/authors/wjsutton/follower-preview-cards?startIndex=0&limit=12"
             check_endpoint "Favourites" "https://public.tableau.com/profile/api/favorite/wjsutton/workbook?"
+            check_endpoint "Favourite Workbook Cards" "https://public.tableau.com/public/apis/bff/authors/wjsutton/favorited-workbooks?startIndex=0&limit=12"
             check_endpoint "Workbook Image" "https://public.tableau.com/views/RunningforOlympicGold/RunningforOlympicGold.png?%3Adisplay_static_image=y&:showVizHome=n"
             check_endpoint "Workbook Thumbnail" "https://public.tableau.com/thumb/views/RunningforOlympicGold/RunningforOlympicGold"
             check_endpoint "Workbook Details" "https://public.tableau.com/profile/api/single_workbook/RunningforOlympicGold?"
             check_endpoint "Workbook Contents" "https://public.tableau.com/profile/api/workbook/RunningforOlympicGold?"
+            check_endpoint "Workbook Card" "https://public.tableau.com/public/apis/v1/vizcards/RunningforOlympicGold"
             check_endpoint "Related Workbooks" "https://public.tableau.com/public/apis/bff/v3/workbooks/RunningforOlympicGold/recommended-workbooks?count=12"
             check_endpoint "Workbook Lineage" "https://public.tableau.com/public/apis/workbook/CurriculumVitae-Resume/lineage"
+            check_endpoint "Author Data Sources" "https://public.tableau.com/public/apis/bff/authors/tableau.for.marketing/datasources?startIndex=0&limit=12"
+            check_endpoint "Data Source Workbooks" "https://public.tableau.com/public/apis/bff/datasources/13c7f8d3-9685-44e9-99dc-b39e9b7381d9/connected-workbooks?startIndex=0&limit=12"
+            check_endpoint "Sample Data Sources" "https://public.tableau.com/public/apis/bff/sample-datasources"
             check_endpoint "Hall of Fame Visionaries" "https://public.tableau.com/public/apis/bff/discover/v3/authors/hall-of-fame-visionaries?startIndex=0&limit=12"
             check_endpoint "Tableau Visionaries" "https://public.tableau.com/public/apis/bff/discover/v3/authors/tableau-visionaries?startIndex=0&limit=12"
             check_endpoint "Tableau Ambassadors NA" "https://public.tableau.com/public/apis/bff/discover/v1/author_channels/tableau-ambassadors-north-america"
             check_endpoint "VOTD Dashboards" "https://public.tableau.com/public/apis/bff/discover/v2/vizzes/viz-of-the-day?startIndex=0&limit=12"
+            check_endpoint "Featured Channels" "https://public.tableau.com/public/apis/bff/discover/v2/featured_channels"
+            check_endpoint "Channel Vizzes" "https://public.tableau.com/public/apis/bff/discover/v2/vizzes/learning-tableau?startIndex=0&limit=12"
             check_endpoint "Search Workbooks" "https://public.tableau.com/public/apis/bff/v2/search/query-workbooks?count=20&query=maps&start=0"
             check_endpoint "Search Authors" "https://public.tableau.com/public/apis/bff/v3/search/query-authors?count=20&query=maps&start=0"
             check_endpoint "Search Data Sources" "https://public.tableau.com/public/apis/bff/v1/search/query-datasources?count=20&query=superstore&start=0&type=data-sources"
             check_endpoint "Search Result Counts" "https://public.tableau.com/public/apis/bff/v1/search/facets?query=pokemon"
             check_endpoint "Trending Vizzes" "https://public.tableau.com/public/apis/bff/v1/trending"
-            check_endpoint "Author Profile Card" "https://public.tableau.com/public/apis/bff/v1/author-profile/wjsutton"
+            check_endpoint "Author Profile Card" "https://public.tableau.com/public/apis/bff/author/wjsutton/previewcard"
             check_endpoint "Download Workbook" "https://public.tableau.com/workbooks/SuperMartSalesOverview.twb"
           } > api_status.txt
 
@@ -64,19 +73,28 @@ jobs:
               "Profile (Legacy)") echo "#bust_in_silhouette-profile-legacy" ;;
               "Profile Categories") echo "#bust_in_silhouette-profile-categories" ;;
               "Workbooks") echo "#books-workbooks" ;;
+              "Author Workbook Cards") echo "#books-author-workbook-cards" ;;
               "Followers") echo "#busts_in_silhouette-followers" ;;
               "Following") echo "#busts_in_silhouette-following" ;;
+              "Follower and Following Cards") echo "#busts_in_silhouette-follower-and-following-cards" ;;
               "Favourites") echo "#star-favourites" ;;
+              "Favourite Workbook Cards") echo "#star-favourite-workbook-cards" ;;
               "Workbook Image") echo "#books-workbook-image" ;;
               "Workbook Thumbnail") echo "#books-workbook-thumbnail" ;;
               "Workbook Details") echo "#books-workbook-details" ;;
               "Workbook Contents") echo "#books-workbook-contents" ;;
+              "Workbook Card") echo "#books-workbook-card" ;;
               "Related Workbooks") echo "#books-related-workbooks" ;;
               "Workbook Lineage") echo "#books-workbook-lineage" ;;
+              "Author Data Sources") echo "#floppy_disk-author-data-sources" ;;
+              "Data Source Workbooks") echo "#floppy_disk-data-source-workbooks" ;;
+              "Sample Data Sources") echo "#floppy_disk-sample-data-sources" ;;
               "Hall of Fame Visionaries") echo "#notebook-hall-of-fame-visionaries" ;;
               "Tableau Visionaries") echo "#notebook-tableau-visionaries" ;;
               "Tableau Ambassadors NA") echo "#notebook-tableau-ambassadors-north-america" ;;
               "VOTD Dashboards") echo "#chart_with_upwards_trend-votd-dashboards" ;;
+              "Featured Channels") echo "#notebook-featured-channels" ;;
+              "Channel Vizzes") echo "#notebook-channel-vizzes" ;;
               "Search Workbooks") echo "#mag-search-workbooks" ;;
               "Search Authors") echo "#mag-search-authors" ;;
               "Search Data Sources") echo "#mag-search-data-sources" ;;
